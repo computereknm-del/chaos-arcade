@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAOS ARCADE – Play. Laugh. Repeat.</title>
+<meta name="description" content="10 hilarious mini-games, daily challenge and leaderboard. Free, in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loader"><div class="ring"></div><p>LOADING CHAOS…</p></div>
+<canvas id="bg"></canvas>
+<canvas id="confetti"></canvas>
+
+<header>
+  <a class="logo" href="#home" data-go="home">CHAOS<span>ARCADE</span></a>
+  <nav>
+    <a href="#home" data-go="home">Home</a>
+    <a href="#games" data-go="games">Games</a>
+    <a href="#leaderboard" data-go="leaderboard">Leaderboard</a>
+    <a href="#daily" data-go="daily">Daily</a>
+    <a href="#about" data-go="about">About</a>
+  </nav>
+  <button id="mute" class="icon-btn" title="Toggle sound">🔊</button>
+</header>
+
+<main>
+  <section id="home" class="page">
+    <div class="hero">
+      <p class="tag">⚡ 10 GAMES · 0 BORING MOMENTS</p>
+      <h1>Welcome to <em>CHAOS</em> ARCADE</h1>
+      <p class="sub">Test your reflexes, memory and luck. Get roasted. Make terrible choices. Beat your friends.</p>
+      <div class="row"><button class="btn" data-go="games">▶ Play Now</button><button class="btn ghost" data-go="daily">🔥 Daily Challenge</button></div>
+    </div>
+    <div class="stats">
+      <div class="card"><b id="st-games">10</b><span>Games</span></div>
+      <div class="card"><b id="st-played">0</b><span>Games Played</span></div>
+      <div class="card"><b id="st-streak">0</b><span>Daily Streak 🔥</span></div>
+    </div>
+  </section>
+
+  <section id="games" class="page">
+    <h2>Choose Your Game</h2>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="leaderboard" class="page">
+    <h2>🏆 Leaderboard</h2>
+    <div class="card wide">
+      <label>Your player name <input id="name" maxlength="14" placeholder="Player 1"></label>
+      <table><thead><tr><th>Game</th><th>Best</th><th>Player</th></tr></thead><tbody id="lb"></tbody></table>
+      <button class="btn ghost small" id="reset">Reset all scores</button>
+    </div>
+  </section>
+
+  <section id="daily" class="page">
+    <h2>🔥 Daily Challenge</h2>
+    <div class="card wide center" id="dailyBox"></div>
+  </section>
+
+  <section id="about" class="page">
+    <h2>About</h2>
+    <div class="card wide">
+      <p>CHAOS ARCADE is a free collection of quick, funny browser games. No ads, no sign-up, no servers — your scores live only in your own browser (localStorage).</p>
+      <p>Built with plain HTML, CSS and JavaScript. Tip: new Daily Challenge every day, keep your streak alive!</p>
+    </div>
+  </section>
+</main>
+
+<footer>Made with 💜 and chaos · CHAOS ARCADE © <span id="yr"></span></footer>
+
+<div id="modal" class="modal hidden">
+  <div class="card game-box">
+    <div class="game-top"><h3 id="gTitle"></h3><div><button class="btn ghost small" id="gRestart">↻ Restart</button> <button class="btn ghost small" id="gHome">🏠 Home</button></div></div>
+    <div id="intro" class="center"><div class="big" id="gIcon"></div><p id="gHow"></p><button class="btn" id="gStart">Start Game</button></div>
+    <div id="stage"></div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
